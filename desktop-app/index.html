@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Facebook Auto-Tool</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 20px; background-color: #f0f2f5; }
+        .container { max-width: 600px; margin: 0 auto; }
+        .hidden { display: none; }
+        input, textarea, select { padding: 10px; width: 95%; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; border-radius: 4px; border: none; color: white; }
+        .btn-primary { background-color: #007bff; }
+        .btn-secondary { background-color: #6c757d; }
+        .btn-danger { background-color: #dc3545; }
+        .card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; background-color: white; margin-bottom: 20px; }
+        #status, #authStatus { margin-top: 15px; font-weight: bold; }
+        ul { list-style-type: none; padding: 0; }
+        li { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Authentication Section -->
+        <div id="authSection" class="card">
+            <h2>Login or Register</h2>
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <button id="loginButton" class="btn-primary">Login</button>
+            <button id="registerButton" class="btn-secondary">Register</button>
+            <div id="authStatus"></div>
+        </div>
+
+        <!-- Main App Section (hidden by default) -->
+        <div id="mainAppSection" class="hidden">
+            <div class="card">
+                <h2>Welcome, <span id="welcomeUser"></span>!</h2>
+                <p>Your balance: <span id="thitBalance"></span> "Thit".</p>
+            </div>
+
+            <!-- Account Management Section -->
+            <div id="accountManagementSection" class="card">
+                <h3>Facebook Accounts</h3>
+                <ul id="fbAccountList"></ul>
+                <button id="addAccountButton" class="btn-primary">Add New Account</button>
+            </div>
+
+            <!-- Action Section -->
+            <div id="actionSection" class="card">
+                <h3>Perform Actions</h3>
+                <p>Select account to use:</p>
+                <select id="accountSelector"></select>
+                <hr>
+                <p>Enter Post URL:</p>
+                <input type="text" id="postUrl" placeholder="https://www.facebook.com/user/posts/12345...">
+
+                <button id="likeButton" class="btn-primary">Like</button>
+                <button id="shareButton" class="btn-primary">Share</button>
+                <hr>
+                <textarea id="commentContent" placeholder="Enter comment..." rows="3"></textarea>
+                <button id="commentButton" class="btn-primary">Comment</button>
+
+                <div id="status" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+    </div>
+    <script src="./renderer.js"></script>
+</body>
+</html>
